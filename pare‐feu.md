@@ -30,7 +30,7 @@ sudo journalctl -k -f | grep --line-buffered 'UFW'
 
 4. tester son pare-feu
 ````
- nmap -Pn -sT -T4 --top-ports 1000 --stats-every 5s 92.222.23.242
+ nmap -Pn -sT -T4 --top-ports 1000 --stats-every 5s XX.XX.XX.XX
 
 ````
 Option | Description
