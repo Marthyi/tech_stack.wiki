@@ -22,4 +22,10 @@ sudo ufw status numbered
 sudo ufw status verbose
 ````
 
+3. Observer si les règles fonctionnent
+````
+sudo journalctl -k -f | grep --line-buffered 'UFW'
+
+````
+
 
