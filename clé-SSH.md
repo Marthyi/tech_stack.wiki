@@ -9,4 +9,7 @@ sudo nano /home/ubuntu/.ssh/authorized_keys
 ```
 
 3. Connexion
+```
 ssh -i "$env:USERPROFILE\.ssh\lablinux" -o IdentitiesOnly=yes  ubuntu@vps-xxxxxx.vps.ovh.net 
+```
+
