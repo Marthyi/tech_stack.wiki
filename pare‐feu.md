@@ -18,5 +18,8 @@ sudo ufw enable
 ````
 sudo ufw status numbered
 ````
+````
+sudo ufw status verbose
+````
 
 
