@@ -28,4 +28,22 @@ sudo journalctl -k -f | grep --line-buffered 'UFW'
 
 ````
 
+4. tester son pare-feu
+````
+ nmap -Pn -sT -T4 --top-ports 1000 --stats-every 5s 92.222.23.242
+
+````
+Option | Description
+-- | --
+-v | Mode verbose, affiche davantage d'informations
+-vv | Mode encore plus détaillé
+--stats-every 5s | Affiche la progression toutes les 5 secondes
+-p- | Scanne les 65 535 ports TCP
+-Pn | Ignore la découverte préalable de l'hôte
+-sT | Scan TCP Connect
+-T4 | Accélère le scan en utilisant des temporisations plus agressives.
+--top-ports 1000 |Les 1 000 ports les plus courants
+
+
+
 
