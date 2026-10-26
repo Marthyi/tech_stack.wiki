@@ -47,31 +47,19 @@ Option | Description
 ---
 Journaux système
 ```
-sudo journalctl -k -f -o short-iso | awk '
-BEGIN {
-    printf "%-8s %-7s %s\n", "HEURE", "ACTION", "CONNEXION"
-    fflush()
-}
-/\[UFW (BLOCK|ALLOW)\]/ {
-    split($1, t, "T")
-    heure = substr(t[2], 1, 8)
-    action = ($0 ~ /\[UFW BLOCK\]/) ? "BLOCK" : "ALLOW"
-    src = dst = spt = dpt = "-"
-
-    n = split($0, fields, " ")
-    for (i = 1; i <= n; i++) {
-        split(fields[i], kv, "=")
-        if (kv[1] == "SRC") src = kv[2]
-        if (kv[1] == "DST") dst = kv[2]
-        if (kv[1] == "SPT") spt = kv[2]
-        if (kv[1] == "DPT") dpt = kv[2]
-    }
-
-    color = (action == "BLOCK") ? "\033[31m" : "\033[32m"
-    printf "%-8s %s%-7s\033[0m [src]%s:%s -> [dest]%s:%s\n",
-        heure, color, action, src, spt, dst, dpt
-    fflush()
-}'
+sudo journalctl -k --since "1 hour ago" -f -o json | TZ=Europe/Paris jq -r --unbuffered '
+  select(.MESSAGE | test("\\[UFW (BLOCK|ALLOW)\\]")) |
+  .MESSAGE as $msg |
+  (.__REALTIME_TIMESTAMP | tonumber / 1000000 | localtime | strftime("%H:%M:%S")) as $heure |
+  (if $msg | contains("[UFW BLOCK]") then
+    "\u001b[31mBLOCK\u001b[0m"
+  else
+    "\u001b[32mALLOW\u001b[0m"
+  end) as $action |
+  def field($name):
+    ($msg | capture("(^| )" + $name + "=(?<value>[^ ]*)").value);
+  "\($heure) | \($action) | [src]\(field("SRC")):\(field("SPT")) -> [dest]\(field("DST")):\(field("DPT"))"
+'
 ```
 
 
