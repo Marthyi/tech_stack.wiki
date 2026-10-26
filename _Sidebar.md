@@ -2,4 +2,4 @@
 - [Linux](/Marthyi/tech_stack/wiki/Linux)
   - [Clé SSH](/Marthyi/tech_stack/wiki/clé-ssh)
   - [Pare-feu](/Marthyi/tech_stack/wiki/pare‐feu)
-- [Réseau](/Marthyi/tech_stack/wiki/network)
+- [Réseau](/Marthyi/tech_stack/wiki/reseau)
