@@ -44,6 +44,35 @@ Option | Description
 -T4 | Accélère le scan en utilisant des temporisations plus agressives.
 --top-ports 1000 |Les 1 000 ports les plus courants
 
+---
+Journaux système
+```
+sudo journalctl -k -f -o short-iso | awk '
+BEGIN {
+    printf "%-8s %-7s %s\n", "HEURE", "ACTION", "CONNEXION"
+    fflush()
+}
+/\[UFW (BLOCK|ALLOW)\]/ {
+    split($1, t, "T")
+    heure = substr(t[2], 1, 8)
+    action = ($0 ~ /\[UFW BLOCK\]/) ? "BLOCK" : "ALLOW"
+    src = dst = spt = dpt = "-"
+
+    n = split($0, fields, " ")
+    for (i = 1; i <= n; i++) {
+        split(fields[i], kv, "=")
+        if (kv[1] == "SRC") src = kv[2]
+        if (kv[1] == "DST") dst = kv[2]
+        if (kv[1] == "SPT") spt = kv[2]
+        if (kv[1] == "DPT") dpt = kv[2]
+    }
+
+    color = (action == "BLOCK") ? "\033[31m" : "\033[32m"
+    printf "%-8s %s%-7s\033[0m [src]%s:%s -> [dest]%s:%s\n",
+        heure, color, action, src, spt, dst, dpt
+    fflush()
+}'
+```
 
 
 
