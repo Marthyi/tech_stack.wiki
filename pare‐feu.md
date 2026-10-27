@@ -58,7 +58,7 @@ sudo journalctl -k --since "1 hour ago" -f -o json | TZ=Europe/Paris jq -r --unb
   end) as $action |
   def field($name):
     ($msg | capture("(^| )" + $name + "=(?<value>[^ ]*)").value);
-  "\($heure) | \($action) | [src]\(field("SRC")):\(field("SPT")) -> [dest]\(field("DST")):\(field("DPT"))"
+  "\($heure) | \($action) | \u001b[33m\(field("SRC"))\u001b[0m:\(field("SPT")) \t | \t \u001b[96m\(field("DST"))\u001b[0m:\(field("DPT"))"
 '
 ```
 
