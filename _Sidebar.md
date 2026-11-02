@@ -3,4 +3,5 @@
   - [Clé SSH](/Marthyi/tech_stack/wiki/clé-ssh)
   - [Pare-feu](/Marthyi/tech_stack/wiki/pare‐feu)
 - [Réseau](/Marthyi/tech_stack/wiki/réseau)
-- [Github Copilot](/Marthyi/tech_stack/wiki/Github-Copilot)
+- [AI Programming](https://github.com/Marthyi/tech_stack/wiki/AI-Development)
+  - [Github Copilot](/Marthyi/tech_stack/wiki/Github-Copilot)
