@@ -1,6 +1,8 @@
-https://github.com/addyosmani/agent-skills
 
-https://awesome-copilot.github.com
-https://github.com/github/awesome-copilot
+## Awesome-Copilot
+- https://awesome-copilot.github.com
+- https://github.com/github/awesome-copilot
 
-https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook
+## SDLC (Software Development Life Cycle)
+- https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook
+- https://github.com/addyosmani/agent-skills
