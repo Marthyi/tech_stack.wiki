@@ -6,4 +6,4 @@
 - [AI Programming](https://github.com/Marthyi/tech_stack/wiki/AI-Development)
   - [Github Copilot](/Marthyi/tech_stack/wiki/Github-Copilot)
 - [Architecture](/Marthyi/tech_stack/wiki/Architecture)
-- [Architecture](/Marthyi/tech_stack/wiki/materiel)
+- [Materiel](/Marthyi/tech_stack/wiki/materiel)
