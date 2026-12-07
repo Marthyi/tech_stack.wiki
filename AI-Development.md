@@ -8,11 +8,23 @@
 - https://github.com/addyosmani/agent-skills
 
 
-## Skill.md
+## SKILL.md
 - Le standard - [agentskills.io](https://agentskills.io/home)
 
 ### Structure d'un skill
+
+Depuis un répertoire global 
+- ~/.copilot/skills
+- ~/.agents/skills
+
+ou bien à la racine du projet 
+- .github/skills
+- .claude/skills
+- .agents/skills
+
 ```
+
+
 my-skill/
 ├── SKILL.md          # Required: metadata + instructions
 ├── scripts/          # Optional: executable code
