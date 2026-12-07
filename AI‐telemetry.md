@@ -18,3 +18,7 @@ docker run -d --name aspire-dashboard ^
     "chat.agentHost.otel.otlpEndpoint": "http://localhost:4318/",
     "chat.agentHost.otel.captureContent": true
 ```
+
+http://localhost:18888/
+<img width="1200" alt="image" src="https://github.com/user-attachments/assets/5c4b7356-4648-4b0f-973e-39d706e8cba2" />
+
