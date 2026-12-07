@@ -6,6 +6,7 @@
 ## SDLC (Software Development Life Cycle)
 - https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook
 - https://github.com/addyosmani/agent-skills
+- https://daily.dev/posts/software-factories-the-next-big-opportunity-for-software-engineers--yxpu3r2c9
 
 
 ## SKILL.md
