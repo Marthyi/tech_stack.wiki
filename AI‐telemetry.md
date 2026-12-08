@@ -32,6 +32,8 @@ sbx ls
   copilot-project-1          copilot   ○ stopped            C:\Dev\project-1                         1mo
   copilot-project-2          copilot   ● running            C:\Dev\project-2                         26m
 
+sbx policy allow network --sandbox "%SANDBOX%" localhost:4318
+
 sbx run --name "%SANDBOX%" ^
   -e "COPILOT_OTEL_ENABLED=true" ^
   -e "COPILOT_OTEL_EXPORTER_TYPE=otlp-http" ^
