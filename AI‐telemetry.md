@@ -23,3 +23,22 @@ docker run -d --name aspire-dashboard ^
 http://localhost:18888/
 <img width="1200" alt="image" src="https://github.com/user-attachments/assets/5c4b7356-4648-4b0f-973e-39d706e8cba2" />
 
+# Local avec docker sandbox
+
+````
+sbx ls
+
+  SANDBOX                  AGENT         STATUS      PORTS   WORKSPACE                             CREATED
+  copilot-project-1          copilot   ○ stopped            C:\Dev\project-1                         1mo
+  copilot-project-2          copilot   ● running            C:\Dev\project-2                         26m
+
+sbx run --name "%SANDBOX%" ^
+  -e "COPILOT_OTEL_ENABLED=true" ^
+  -e "COPILOT_OTEL_EXPORTER_TYPE=otlp-http" ^
+  -e "OTEL_EXPORTER_OTLP_ENDPOINT=http://host.docker.internal:4318" ^
+  -e "OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf" ^
+  -e "OTEL_INSTRUMENTATION_GENAI_CAPTURE_MESSAGE_CONTENT=true" ^
+  -e "OTEL_SERVICE_NAME=copilot-sbx"
+````
+
+
